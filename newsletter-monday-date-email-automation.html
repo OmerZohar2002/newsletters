@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תזכורות מייל אוטומטיות ב-monday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gabay-plum:#462B40; --gabay-orange:#F26724; --gabay-terracotta:#CC6D3F;
+    --gabay-light:#F0EFEC; --gabay-gold:#CAA06D; --gabay-white:#FFFFFF;
+    --bg:var(--gabay-light); --surface:var(--gabay-white); --text:var(--gabay-plum);
+    --muted:rgba(70,43,64,.68); --border:rgba(70,43,64,.14);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Simpler Wide","Simpler","Assistant","Heebo",sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .en{font-family:"Ploni ML","Montserrat","Assistant",sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  b,strong{font-weight:700}
+  a{color:var(--gabay-terracotta)}
+
+  /* Header */
+  header.hero{max-width:720px;margin:0 auto;background:var(--gabay-plum);color:#fff;padding:40px 32px 44px;border-radius:0 0 14px 14px}
+  .brand{display:flex;align-items:center;gap:14px;color:#fff}
+  .brand .mono{width:26px;color:var(--gabay-gold)}
+  .brand .word{width:104px;color:#fff}
+  .tag{display:inline-block;margin-top:28px;font-size:13px;letter-spacing:.04em;color:var(--gabay-gold);border-bottom:1px solid rgba(202,160,109,.5);padding-bottom:4px}
+  .kicker{margin:18px 0 6px;font-size:15px;color:rgba(255,255,255,.75)}
+  h1{margin:0;font-size:36px;line-height:1.2;font-weight:800}
+  h1 .hl{color:var(--gabay-orange)}
+  .lead{margin:18px 0 0;font-size:18px;color:rgba(255,255,255,.88)}
+
+  section{margin-top:40px}
+  .label{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;direction:ltr;text-align:right}
+  h2{margin:4px 0 14px;font-size:26px;line-height:1.3;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--border)}
+  p{margin:0 0 12px}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid .card h3{margin:0 0 6px;font-size:18px}
+  .grid .card p{margin:0;font-size:15.5px;color:var(--muted)}
+
+  .step{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:12px}
+  .step .num{flex:0 0 auto;font-size:13px;font-weight:700;color:#fff;background:var(--gabay-plum);border-radius:999px;padding:4px 12px;height:fit-content;white-space:nowrap}
+  .step h3{margin:0 0 6px;font-size:19px}
+  .step p{margin:0 0 8px}
+  .step ul{margin:6px 0 8px;padding-inline-start:20px}
+  .step li{margin-bottom:4px}
+  .note{display:block;margin-top:8px;font-size:15px;background:var(--bg);border-radius:8px;padding:8px 12px}
+  .code{direction:rtl;display:block;font-size:15px;background:rgba(70,43,64,.05);border-inline-start:3px solid var(--gabay-gold);border-radius:6px;padding:8px 12px;margin:6px 0}
+  .ui{direction:ltr;unicode-bidi:isolate;font-family:"Montserrat","Assistant",sans-serif;font-weight:600;font-size:.88em;background:rgba(70,43,64,.07);border-radius:5px;padding:1px 7px;white-space:nowrap}
+
+  .warn{background:var(--surface);border:1px solid var(--border);border-inline-start:4px solid var(--gabay-orange);border-radius:12px;padding:6px 22px}
+  .warn .item{padding:14px 0;border-bottom:1px solid var(--border)}
+  .warn .item:last-child{border-bottom:0}
+  .warn h3{margin:0 0 4px;font-size:17.5px}
+  .warn p{margin:0;font-size:15.5px;color:var(--muted)}
+
+  .check{background:var(--gabay-plum);color:#fff;border-radius:14px;padding:26px 26px 20px}
+  .check h2{color:#fff;border-bottom-color:rgba(255,255,255,.18)}
+  .check ul{list-style:none;margin:0;padding:0}
+  .check li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .check li:last-child{border-bottom:0}
+
+  .tips{margin:0;padding:0;list-style:none}
+  .tips li{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin-bottom:10px}
+
+  footer{margin-top:48px;background:var(--gabay-plum);color:#fff;border-radius:14px;padding:30px 26px;text-align:center}
+  footer .mono{width:28px;color:var(--gabay-gold);margin:0 auto 14px;display:block}
+  footer h2{color:#fff;border:0;padding:0;margin:0 0 6px;font-size:22px}
+  footer p{color:rgba(255,255,255,.8);margin:0 0 18px}
+  .team{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:22px}
+  .team div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 16px;font-size:15px}
+  .team a{color:var(--gabay-gold);text-decoration:none;direction:ltr;unicode-bidi:isolate}
+  .cta{display:inline-block;background:var(--gabay-orange);color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:999px}
+  .sign{margin-top:24px;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.55);direction:ltr}
+
+  @media (max-width:560px){
+    header.hero{padding:30px 20px 34px}
+    h1{font-size:28px}
+    .grid{grid-template-columns:1fr}
+    .step{flex-direction:column;gap:10px;padding:18px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand" aria-label="GABAY">
+    <svg class="mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251 520" fill="currentColor"><path d="M 0.1 395.7 C 2.4 458.8 55 516.8 118.8 519.8 C 192.4 523.4 249.6 468.5 251 394.9 L 251 107.7 C 249.8 73.1 240.4 46.1 212.1 25.3 C 187.6 7.3 157.5 0.3 127.4 0 C 119.5 -0.1 111.1 0.1 103.2 1 C 47.6 7.5 3.6 53.5 0.5 109.8 C 0.2 195.3 0.8 280.7 0.5 366.1 C 0.5 375.9 -0.3 385.8 0.1 395.7 Z M 19.1 236.2 C 45.6 237.8 83.8 228.5 97.3 258.9 C 102.3 270.1 102 284.6 96.3 295.6 C 89.1 309.7 76.5 314.8 62.3 316.5 C 62 316.5 61.6 316.4 61.2 316.4 L 17.9 316.4 L 17.9 236.7 L 19.1 236.1 Z M 17.9 219.1 L 17.9 180.6 C 21 185 23.9 189.7 27.5 193.9 C 34.5 202.4 43.9 209.8 53.5 215.2 C 55.7 216.5 58.6 217.3 60.4 219.1 L 17.9 219.1 Z M 59.3 334.3 C 61.8 334.3 64.2 334.4 66.3 334.6 C 85.7 337.1 100.7 353.8 100.7 374 C 100.7 395.8 83 413.7 61.2 413.7 L 19.6 413.7 C 18.4 408.3 17.7 402.9 17.5 397.4 L 17.9 334.5 L 49.4 334.3 L 59.3 334.3 Z M 151.6 500.2 C 126.2 505.7 100.2 502.7 77.2 490.3 C 54.6 478 35.4 456.3 25.2 431.5 L 61.2 431.5 C 83.5 431.5 102.9 418.6 112.3 399.8 C 114.3 410.1 117.6 420.2 126.3 430 C 135.2 440.2 151 445.3 151.7 460.5 Z M 160 435.7 C 157.4 434 155.4 431.8 153 429.9 C 144.6 423.2 137.9 419.3 132.9 409.1 C 131.2 405.6 128.5 397.3 128.6 393.5 C 128.6 391.9 131.5 390.5 132.7 389.4 C 151.8 371.6 146.4 347 147.5 323.5 L 148 323.2 C 164.9 323.4 181.8 322.8 198.7 323.1 C 199.4 323.1 200 323.4 200.7 323.4 C 201.5 323.5 202.6 322.7 203.5 323.3 L 203.8 355.4 C 203.2 366.7 203.7 377.7 200.1 388.7 C 193.2 409.6 172.4 418.9 160 435.7 Z M 203.8 306 L 147.4 306 C 147.3 287.5 145.5 271.6 153.2 253.2 C 160.4 236 192 235.2 199.1 253.1 C 205.5 269.2 203.8 288.1 203.8 306 Z M 227.5 431.2 C 218.2 459.7 196 483.6 168.1 494.5 C 168.2 484.4 167.5 474.1 167.9 464 C 169.1 439.9 192.6 430.5 206.1 413.3 C 212.7 404.8 216.8 394.6 218.7 384.1 L 234 384.1 C 234 400 232.4 416 227.5 431.2 Z M 234 366.8 L 233.4 367.3 L 221 367.3 C 219.8 366.2 220.8 364.6 220.8 363.2 C 221.4 345 220.9 326.5 220.8 308.3 C 220.7 279.3 226.5 223.2 175.6 223.2 C 138.4 223.2 130.3 260 130.3 278.4 C 130.3 302.6 133.1 327.8 130.3 351.8 C 128.4 368.9 123.8 374 118.6 377.4 C 118.5 377.5 118.4 377.6 118.4 377.5 C 118.4 376.3 118.5 375.2 118.5 374 C 118.5 356.4 110.6 340.7 98.3 330.2 C 96.4 328.3 94.3 326.6 91.7 325.1 C 121.2 307.1 126.9 263.2 103.9 237.6 L 93.1 227.9 L 93.7 226.9 C 100 225.8 106.1 225.3 112.2 223.4 C 132 217.4 144.9 204.5 150.8 184.6 C 156.2 166.5 154.1 147.6 154.5 128.9 L 233.4 128.9 L 234 129.5 L 234 366.8 Z M 199.9 45 C 227.8 50.5 234 87.7 233.6 111.5 L 154.5 111.5 C 154.7 97.5 153.4 82.6 158 69.2 C 164.2 51.2 181.2 41.3 199.9 45 Z M 48.4 44.6 C 74.4 20.6 108.6 13.4 143.2 17.4 C 156 18.9 169.6 22.2 181.1 27.9 C 169.7 30.9 159.2 36.9 151.6 46.1 C 142 57.7 138.1 73.1 137.4 88.1 C 136.4 112.1 138.7 137.2 137.5 161.2 C 136.8 173.6 132.9 191 122.5 198.9 C 122.2 199.2 122.1 199.6 121.5 199.5 L 121.5 116.6 C 121.5 114.2 117 110.6 114.5 110.4 C 103.6 111.1 91.6 109.4 80.8 110.4 C 74.8 110.9 70.7 116.6 73.2 122.4 C 74.1 124.7 77.7 127.5 80.1 127.5 L 103.9 127.5 L 104.4 128 L 104.4 207.1 L 103.9 207.6 C 75.6 212.7 47.8 196.1 33.1 172.6 C 8.3 132.7 13.5 76.9 48.4 44.6 Z M 48.4 44.6 "/></svg>
+    <svg class="word" xmlns="http://www.w3.org/2000/svg" viewBox="55.3 85.1 969.2 251.5" fill="currentColor"><path d="M 122.2 85.1 C 84.7 85.1 55.3 116.2 55.3 156 L 55.3 266.1 C 55.3 305.6 84.7 336.6 122.2 336.6 C 159.7 336.6 189.4 305.6 189.4 266.1 L 189.4 222.7 L 118.8 222.7 L 118.8 253.8 L 159.6 253.8 L 159.6 266.2 C 159.6 287.9 142.8 305.5 122.2 305.5 C 112.2 305.5 103.4 301.7 95.9 294.3 C 88.7 286.3 85.1 276.8 85.1 266.2 L 85.1 156 C 85.1 134.1 101.7 116.2 122.1 116.2 C 142.5 116.2 159.6 134.4 159.6 156 L 159.6 159.4 L 189.4 159.4 L 189.4 156 C 189.4 116.9 159.3 85.1 122.2 85.1 M 330.8 85.1 C 293.3 85.1 263.9 116.2 263.9 156 L 263.9 336.6 L 293.8 336.6 L 293.8 253.8 L 368.3 253.8 L 368.3 336.6 L 398.1 336.6 L 398.1 156 C 398.1 116.9 367.9 85.1 330.8 85.1 M 330.8 116.2 C 351.1 116.2 368.2 134.5 368.2 156 L 368.2 222.7 L 293.7 222.7 L 293.7 156 C 293.7 134.1 310.3 116.2 330.8 116.2 Z M 330.8 116.2 M 748.1 85.1 C 710.6 85.1 681.3 116.2 681.3 156 L 681.3 336.6 L 711.1 336.6 L 711.1 253.8 L 785.6 253.8 L 785.6 336.6 L 815.4 336.6 L 815.4 156 C 815.4 116.9 785.2 85.1 748.1 85.1 M 748.1 116.2 C 768.5 116.2 785.6 134.5 785.6 156 L 785.6 222.7 L 711.1 222.7 L 711.1 156 C 711.1 134.1 727.7 116.2 748.1 116.2 Z M 748.1 116.2 M 606.7 156 C 606.7 116.9 576.6 85.1 539.5 85.1 L 472.6 85.1 L 472.6 336.6 L 539.5 336.6 C 577.2 336.6 606.7 305.6 606.7 266.1 C 606.7 244.4 597.7 224.6 581.7 211.1 C 597.7 197.5 606.7 177.7 606.7 156 M 539.5 195.3 L 502.4 195.3 L 502.4 116.2 L 539.5 116.2 C 559.8 116.2 576.9 134.5 576.9 156 C 576.9 177.6 560.1 195.3 539.5 195.3 Z M 539.5 305.5 L 502.4 305.5 L 502.4 226.4 L 539.5 226.4 C 559.8 226.4 576.9 244.6 576.9 266.2 C 576.9 287.7 560.1 305.5 539.5 305.5 Z M 539.5 305.5 M 1024.5 85.6 L 994.8 85.6 L 994.8 153.1 C 993.7 169.9 985.1 178.7 975.1 188.8 C 969 195 962.7 201.3 958 209.9 C 955.4 205.2 952.2 200.6 948.4 196.4 C 946.1 193.8 943.5 191.4 941 189 C 937.5 185.8 934.3 182.8 931.6 179.3 C 925 170.5 921.6 161 921.1 149.4 L 921.1 85.6 L 891.8 85.6 L 891.8 156.6 C 893 170.3 898.1 183.2 906.6 194.1 C 910.4 199 914.9 203 919.4 206.9 C 922.5 209.7 925.7 212.6 928.5 215.7 C 937.7 225.8 942.9 237.6 942.9 248 L 943.2 251.4 L 943.2 333.5 L 973.1 333.5 L 973.1 247.1 C 973.7 235 977.3 228.6 985 218.7 C 988.4 214.4 992.6 210.6 996.7 207 C 1000.7 203.3 1005 199.6 1008.7 195.1 C 1017.9 184 1023.4 170.2 1024.5 154.9 Z M 1024.5 85.6 "/></svg>
+  </div>
+  <span class="tag">עדכוני כלים וטכנולוגיה — גבאי AI</span>
+  <p class="kicker">טיפ עבודה ב-monday</p>
+  <h1>תאריך מתקרב? <span class="hl">monday כבר שולח תזכורת.</span></h1>
+  <p class="lead">אישור שפג, חוזה שמסתיים, ביטוח שצריך לחדש. אם התאריך כבר נמצא בלוח ב-monday, אפשר לבנות <b>אוטומציה</b> שתשלח מייל לאחראי <b>X ימים לפני</b> המועד, בלי לזכור ובלי לבדוק ידנית. התנאי היחיד: <b>הנתונים בלוח צריכים להיות מלאים ומעודכנים.</b></p>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="label">01 — WHY IT MATTERS</div>
+    <h2>למה זה חשוב לנו</h2>
+    <p>הרבה מהעבודה שלנו תלויה בתאריכים: <b>תוקף אישורים</b>, <b>בדיקות תקופתיות</b>, <b>סיום חוזים</b>, <b>ערבויות וביטוחים</b>. כשמישהו צריך לזכור לבדוק את הלוח, משהו נופל בין הכיסאות.</p>
+    <p>אוטומציה מבוססת תאריך הופכת את הלוח למערכת התראות: כל פריט שולח בעצמו תזכורת <b>לאחראי שלו</b>, בזמן שקבעתם מראש.</p>
+    <p class="note">💡 <b>לא צריך כלי AI בשביל זה.</b> זו יכולת מובנית ב-monday, בלי מנוי נוסף ובלי להעביר נתונים למערכת חיצונית.</p>
+  </section>
+
+  <section>
+    <div class="label">02 — STEP BY STEP</div>
+    <h2>איך בונים את זה, שלב אחרי שלב</h2>
+    <p>הדוגמה לאורך המדריך: לוח <b>מערכות כיבוי אש</b>, עם עמודת התאריך "תוקף אישור" ועמודת האנשים "מנהל נכס". אצלכם השמות יהיו אחרים, העיקרון זהה.</p>
+
+    <div class="step">
+      <span class="num">שלב #1</span>
+      <div>
+        <h3>🔑 בודקים שהלוח מוכן</h3>
+        <p>צריך שתי עמודות: <b>עמודת תאריך</b> (Date) עם המועד, ו<b>עמודת אנשים</b> (People) עם מי שאמור לקבל את המייל.</p>
+        <span class="note">⛔ פריט בלי תאריך לא יפעיל את האוטומציה לעולם. פריט בלי אחראי ישלח מייל לאף אחד.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="num">שלב #2</span>
+      <div>
+        <h3>פותחים את מרכז האוטומציות</h3>
+        <p>בלוח, לוחצים על <span class="ui">Automate</span> בחלק העליון, ואז על <span class="ui">Create automation</span> (יצירת אוטומציה מותאמת).</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="num">שלב #3</span>
+      <div>
+        <h3>מגדירים את הטריגר: מתי לשלוח</h3>
+        <ul>
+          <li>בוחרים <span class="ui">When date arrives</span> (כשמגיע תאריך).</li>
+          <li>בוחרים את עמודת התאריך, למשל <b>"תוקף אישור"</b>.</li>
+          <li>משנים את התזמון ל-<b>X ימים לפני</b> (למשל 30 או 60), ובוחרים שעה, למשל <b>08:00</b>.</li>
+        </ul>
+        <span class="note">💡 אפשר לקצר דרך: בתפריט של עמודת התאריך (•••) ← <span class="ui">Settings</span> ← <span class="ui">Add/edit date reminders</span>.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="num">שלב #4</span>
+      <div>
+        <h3>מוסיפים תנאים (לא חובה)</h3>
+        <p>דרך <span class="ui">And only if</span> (רק אם) אפשר לצמצם את השליחה. למשל:</p>
+        <ul>
+          <li>עמודת האחראי <b>אינה ריקה</b>.</li>
+          <li>רק פריטים בסטטוס מסוים (למשל "סטטוס בדיקה" שעדיין לא הושלם).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="num">שלב #5</span>
+      <div>
+        <h3>בוחרים את הפעולה ואת הנמען</h3>
+        <p>בוחרים <span class="ui">Send an email</span> דרך האינטגרציה של <b>Outlook</b>. בפעם הראשונה מחברים את חשבון השולח (<span class="ui">Connect account</span>), והמייל יישלח מהחשבון הזה.</p>
+        <p>בשדה הנמען בוחרים <b>את עמודת האנשים</b> ("מנהל נכס") ולא שם קבוע. כך כל פריט שולח מייל לאחראי שלו.</p>
+        <span class="note">💡 אין אפשרות מייל בתפריט? בוחרים <span class="ui">Notify</span> (שלח התראה). ההתראה מגיעה גם למייל של המשתמש, כל עוד לא כיבה התראות מייל בהגדרות שלו.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="num">שלב #6</span>
+      <div>
+        <h3>✅ מנסחים, שומרים ומפעילים</h3>
+        <p>מוסיפים לנושא ולגוף <b>שדות דינמיים</b> מהפריט עם הסימן <b>{ }</b>. לדוגמה:</p>
+        <span class="code"><b>נושא:</b> תזכורת: {שם הפריט} פג תוקף ב-{תוקף אישור}</span>
+        <span class="code"><b>גוף:</b> שלום, האישור {שם הפריט} יפוג בתאריך {תוקף אישור}. נא לתאם בדיקה ולעדכן את הלוח.</span>
+        <p>לוחצים <span class="ui">Create automation</span> ומוודאים שהמתג במצב <b>פעיל</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">03 — WHAT YOU GET</div>
+    <h2>מה מקבלים בפועל</h2>
+    <div class="grid">
+      <div class="card"><h3>📬 מייל אישי לכל אחראי</h3><p>כל פריט שולח למי שרשום עליו, עם הפרטים של אותו פריט בלבד.</p></div>
+      <div class="card"><h3>⏰ בזמן, בלי לזכור</h3><p>התזכורת יוצאת X ימים לפני המועד, בשעה שקבעתם.</p></div>
+      <div class="card"><h3>🔁 מתחדש לבד</h3><p>מעדכנים את התאריך לתאריך חדש? התזכורת תופעל שוב לקראתו.</p></div>
+      <div class="card"><h3>🗓️ כמה תזכורות</h3><p>רוצים 60 יום, 30 יום וביום עצמו? יוצרים אוטומציה נפרדת לכל אחת.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">04 — WATCH OUT</div>
+    <h2>שימו לב: טעויות נפוצות</h2>
+    <div class="warn">
+      <div class="item"><h3>⛔ אין שליחה לאחור</h3><p>הטריגר עובד רק על תאריכים עתידיים. מועדים שכבר עברו, או שכבר בתוך חלון ה-X ימים ביום ההפעלה, לא יקבלו מייל. אותם צריך לסנן ולטפל ידנית.</p></div>
+      <div class="item"><h3>⛔ עמודות ריקות</h3><p>פריט בלי תאריך או בלי אחראי פשוט "נעלם" מהאוטומציה. לפני ההפעלה מסננים את הלוח לפי ריקים ומשלימים.</p></div>
+      <div class="item"><h3>⛔ משתמשים שנמחקו</h3><p>אם האחראי הוא משתמש שכבר לא פעיל ב-monday, המייל לא יגיע לאף אחד. עוברים על עמודת האנשים ומעדכנים.</p></div>
+      <div class="item"><h3>⛔ שם קבוע במקום עמודה</h3><p>בחירה באדם ספציפי כנמען תשלח את כל התזכורות לאותו אדם. בוחרים את <b>העמודה</b>.</p></div>
+      <div class="item"><h3>⛔ מכסת פעולות</h3><p>כל מייל שנשלח נספר במכסת פעולות האוטומציה החודשית של החבילה. בלוח גדול עם כמה תזכורות לפריט, זה מצטבר.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="check">
+      <div class="label" style="color:var(--gabay-gold)">05 — CHECKLIST</div>
+      <h2>צ'קליסט לפני הפעלה</h2>
+      <ul>
+        <li>✅ לכל פריט יש תאריך בעמודת התאריך</li>
+        <li>✅ לכל פריט יש אחראי פעיל בעמודת האנשים</li>
+        <li>✅ הנמען הוא <b>עמודה</b>, לא שם קבוע</li>
+        <li>✅ חשבון Outlook מחובר ושולח</li>
+        <li>✅ שלחתם מייל ניסיון על פריט אחד עם תאריך קרוב</li>
+        <li>✅ המתג של האוטומציה במצב פעיל</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">06 — QUICK TIPS</div>
+    <h2>טיפים מהירים</h2>
+    <ul class="tips">
+      <li>💡 <b>בודקים על פריט אחד קודם.</b> מעתיקים פריט, שמים תאריך קרוב ואת עצמכם כאחראים, ורואים איך המייל נראה.</li>
+      <li>💡 <b>שעת השליחה נקבעת לפי אזור הזמן</b> של מי שיצר את האוטומציה.</li>
+      <li>💡 <b>מה שכבר באיחור:</b> יוצרים תצוגה מסוננת (Filter) של פריטים שהתאריך שלהם עבר או קרוב, ומטפלים בהם ידנית פעם אחת.</li>
+      <li>💡 <b>רעיונות לשימוש:</b> תוקף אישורים ובדיקות, חידוש ביטוחים, סיום חוזים, החזרת ערבויות.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <svg class="mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251 520" fill="currentColor" aria-hidden="true"><path d="M 0.1 395.7 C 2.4 458.8 55 516.8 118.8 519.8 C 192.4 523.4 249.6 468.5 251 394.9 L 251 107.7 C 249.8 73.1 240.4 46.1 212.1 25.3 C 187.6 7.3 157.5 0.3 127.4 0 C 119.5 -0.1 111.1 0.1 103.2 1 C 47.6 7.5 3.6 53.5 0.5 109.8 C 0.2 195.3 0.8 280.7 0.5 366.1 C 0.5 375.9 -0.3 385.8 0.1 395.7 Z M 19.1 236.2 C 45.6 237.8 83.8 228.5 97.3 258.9 C 102.3 270.1 102 284.6 96.3 295.6 C 89.1 309.7 76.5 314.8 62.3 316.5 C 62 316.5 61.6 316.4 61.2 316.4 L 17.9 316.4 L 17.9 236.7 L 19.1 236.1 Z M 17.9 219.1 L 17.9 180.6 C 21 185 23.9 189.7 27.5 193.9 C 34.5 202.4 43.9 209.8 53.5 215.2 C 55.7 216.5 58.6 217.3 60.4 219.1 L 17.9 219.1 Z M 59.3 334.3 C 61.8 334.3 64.2 334.4 66.3 334.6 C 85.7 337.1 100.7 353.8 100.7 374 C 100.7 395.8 83 413.7 61.2 413.7 L 19.6 413.7 C 18.4 408.3 17.7 402.9 17.5 397.4 L 17.9 334.5 L 49.4 334.3 L 59.3 334.3 Z M 151.6 500.2 C 126.2 505.7 100.2 502.7 77.2 490.3 C 54.6 478 35.4 456.3 25.2 431.5 L 61.2 431.5 C 83.5 431.5 102.9 418.6 112.3 399.8 C 114.3 410.1 117.6 420.2 126.3 430 C 135.2 440.2 151 445.3 151.7 460.5 Z M 160 435.7 C 157.4 434 155.4 431.8 153 429.9 C 144.6 423.2 137.9 419.3 132.9 409.1 C 131.2 405.6 128.5 397.3 128.6 393.5 C 128.6 391.9 131.5 390.5 132.7 389.4 C 151.8 371.6 146.4 347 147.5 323.5 L 148 323.2 C 164.9 323.4 181.8 322.8 198.7 323.1 C 199.4 323.1 200 323.4 200.7 323.4 C 201.5 323.5 202.6 322.7 203.5 323.3 L 203.8 355.4 C 203.2 366.7 203.7 377.7 200.1 388.7 C 193.2 409.6 172.4 418.9 160 435.7 Z M 203.8 306 L 147.4 306 C 147.3 287.5 145.5 271.6 153.2 253.2 C 160.4 236 192 235.2 199.1 253.1 C 205.5 269.2 203.8 288.1 203.8 306 Z M 227.5 431.2 C 218.2 459.7 196 483.6 168.1 494.5 C 168.2 484.4 167.5 474.1 167.9 464 C 169.1 439.9 192.6 430.5 206.1 413.3 C 212.7 404.8 216.8 394.6 218.7 384.1 L 234 384.1 C 234 400 232.4 416 227.5 431.2 Z M 234 366.8 L 233.4 367.3 L 221 367.3 C 219.8 366.2 220.8 364.6 220.8 363.2 C 221.4 345 220.9 326.5 220.8 308.3 C 220.7 279.3 226.5 223.2 175.6 223.2 C 138.4 223.2 130.3 260 130.3 278.4 C 130.3 302.6 133.1 327.8 130.3 351.8 C 128.4 368.9 123.8 374 118.6 377.4 C 118.5 377.5 118.4 377.6 118.4 377.5 C 118.4 376.3 118.5 375.2 118.5 374 C 118.5 356.4 110.6 340.7 98.3 330.2 C 96.4 328.3 94.3 326.6 91.7 325.1 C 121.2 307.1 126.9 263.2 103.9 237.6 L 93.1 227.9 L 93.7 226.9 C 100 225.8 106.1 225.3 112.2 223.4 C 132 217.4 144.9 204.5 150.8 184.6 C 156.2 166.5 154.1 147.6 154.5 128.9 L 233.4 128.9 L 234 129.5 L 234 366.8 Z M 199.9 45 C 227.8 50.5 234 87.7 233.6 111.5 L 154.5 111.5 C 154.7 97.5 153.4 82.6 158 69.2 C 164.2 51.2 181.2 41.3 199.9 45 Z M 48.4 44.6 C 74.4 20.6 108.6 13.4 143.2 17.4 C 156 18.9 169.6 22.2 181.1 27.9 C 169.7 30.9 159.2 36.9 151.6 46.1 C 142 57.7 138.1 73.1 137.4 88.1 C 136.4 112.1 138.7 137.2 137.5 161.2 C 136.8 173.6 132.9 191 122.5 198.9 C 122.2 199.2 122.1 199.6 121.5 199.5 L 121.5 116.6 C 121.5 114.2 117 110.6 114.5 110.4 C 103.6 111.1 91.6 109.4 80.8 110.4 C 74.8 110.9 70.7 116.6 73.2 122.4 C 74.1 124.7 77.7 127.5 80.1 127.5 L 103.9 127.5 L 104.4 128 L 104.4 207.1 L 103.9 207.6 C 75.6 212.7 47.8 196.1 33.1 172.6 C 8.3 132.7 13.5 76.9 48.4 44.6 Z M 48.4 44.6 "/></svg>
+    <h2>נתקעתם באמצע? אנחנו כאן.</h2>
+    <p>צוות גבאי AI ישמח לעזור לכם לבנות את האוטומציה הראשונה בלוח שלכם.</p>
+    <div class="team">
+      <div>עומר · <a href="mailto:omer@gabaygroup.com">omer@gabaygroup.com</a></div>
+      <div>יובל · <a href="mailto:yuval@gabaygroup.com">yuval@gabaygroup.com</a></div>
+      <div>מוטי · <a href="mailto:moti@gabaygroup.com">moti@gabaygroup.com</a></div>
+    </div>
+    <a class="cta" href="mailto:yuval@gabaygroup.com,omer@gabaygroup.com,moti@gabaygroup.com?subject=%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94%20%D7%91-monday">פנו אלינו לעזרה</a>
+    <div class="sign en">GABAY AI</div>
+  </footer>
+
+</div>
+</body>
+</html>
